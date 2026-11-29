@@ -497,7 +497,7 @@ static int ww_dotask_code(struct wapwap_state *s, std::vector<txtline> *ll)
 		vec3      txt_clr  = (lineinfo.flags & lineflag_comment) ? s->config->comment_clr : s->config->code_clr;
 
 		HPDF_Page_SetRGBFill(active_page, txt_clr.x, txt_clr.y, txt_clr.z);
-		HPDF_Page_SetFontAndSize(ww_get_active_page(s), font, 8.0);
+		HPDF_Page_SetFontAndSize(ww_get_active_page(s), font, s->config->code_size);
 		ww_textout(s, lineinfo.txt, CODEMARGIN_LEFT);
 
 		assert((ww_get_active_page(s) == last_page_boxed || s->lines_lastpage == 0) && "Box and text drawing are out of sync!");
